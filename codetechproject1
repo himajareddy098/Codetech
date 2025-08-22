@@ -1,0 +1,25 @@
+An Arithmetic Logic Unit (ALU) is a core part of a processor.
+
+Inputs:
+
+a, b → operands
+
+sel → control signal to choose operation
+
+
+Output:
+
+y → result
+
+
+Operations we’ll implement:
+
+000 → ADD
+
+001 → SUB
+
+010 → AND
+
+011 → OR
+
+100 → NOT
