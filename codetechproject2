@@ -1,0 +1,19 @@
+// ALU Design
+module alu (
+  input [7:0] a, b,       // 8-bit inputs
+  input [2:0] sel,        // Selection line
+  output reg [7:0] y      // 8-bit output
+);
+
+  always @(*) begin
+    case(sel)
+      3'b000: y = a + b;   // ADD
+      3'b001: y = a - b;   // SUB
+      3'b010: y = a & b;   // AND
+      3'b011: y = a | b;   // OR
+      3'b100: y = ~a;      // NOT (on a)
+      default: y = 8'b00000000;
+    endcase
+  end
+
+endmodule
