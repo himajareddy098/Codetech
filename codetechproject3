@@ -1,0 +1,36 @@
+`timescale 1ns/1ps
+module alu_tb;
+
+  reg [7:0] a, b;
+  reg [2:0] sel;
+  wire [7:0] y;
+
+  // Instantiate ALU
+  alu uut (
+    .a(a),
+    .b(b),
+    .sel(sel),
+    .y(y)
+  );
+
+  initial begin
+    $dumpfile("alu_tb.vcd");
+    $dumpvars(0, alu_tb);
+
+    a = 8'h0A; b = 8'h05; // Example inputs
+
+    // Test ADD
+    sel = 3'b000; #10;
+    // Test SUB
+    sel = 3'b001; #10;
+    // Test AND
+    sel = 3'b010; #10;
+    // Test OR
+    sel = 3'b011; #10;
+    // Test NOT
+    sel = 3'b100; #10;
+
+    $finish;
+  end
+
+endmodule
